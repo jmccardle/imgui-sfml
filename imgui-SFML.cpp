@@ -1099,7 +1099,9 @@ void setClipboardText(void* /*userData*/, const char* text) {
 }
 
 const char* getClipboardText(void* /*userData*/) {
-    std::basic_string<std::uint8_t> tmp = sf::Clipboard::getString().toUtf8();
+    // auto: sf::String::toUtf8() returns a basic_string with SFML's own char traits since
+    // SFML 2.6.x 93459197 (libc++ 19 dropped char_traits<unsigned char>); as on master.
+    auto tmp = sf::Clipboard::getString().toUtf8();
     s_clipboardText.assign(tmp.begin(), tmp.end());
     return s_clipboardText.c_str();
 }
